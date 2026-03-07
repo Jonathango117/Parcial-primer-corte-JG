@@ -1,0 +1,43 @@
+"""
+GRUPO C - Ejercicio 1
+
+Instrucciones:
+  a) Identifique el error lógico. ¿Para qué valor(es) falla la función y qué retorna?
+  b) Indique si el paradigma es Imperativo o Declarativo y justifique su respuesta.
+"""
+
+def clasificar_temperatura(temp):
+    if temp < 0:
+        return "Congelante"
+    elif temp < 15:
+        return "Frío"
+    elif temp < 25:
+        return "Templado"
+    elif temp > 25:
+        return "Caliente"
+
+
+print(clasificar_temperatura(25))  # Imprime None
+
+
+#Correcion 
+def clasificar_temperatura(temp):
+    if temp < 0:
+        return "Congelante"
+    elif temp < 15:
+        return "Frío"
+    elif temp <= 25:  # CAMBIO: Usamos <= para incluir el 25 en "Templado"
+        return "Templado"
+    else:             # Ahora solo los valores mayores a 25 son "Caliente"
+        return "Caliente"
+
+# Pruebas
+print(clasificar_temperatura(25))  # Imprime: Templado
+print(clasificar_temperatura(26))  # Imprime: Caliente
+print(clasificar_temperatura(14))  # Imprime: Frio
+print(clasificar_temperatura(-1))  # Imprime: congelante
+
+#El Paradigma aplicado es Inperactivo debido a que se deben cumplir un paso a paso para dar diferentes resultados en este caso
+#al ser una temperatura el resultado depende de la temperatura estipulada Ejemplo si esta en atributos negativos dira siempre congelante
+#despues del 0 en adelante se le atribuye como frio asi sucesibamente con las demas temperaturas siempre siguen un paso a paso para llegar a caliente
+
